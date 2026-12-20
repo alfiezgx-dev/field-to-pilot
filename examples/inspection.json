@@ -1,0 +1,85 @@
+{
+  "product": "A portable AI camera that spots print defects on packaging lines",
+  "synthetic": true,
+  "outcome": "Paid pilot started within 30 days",
+  "limits": {
+    "budget": 1200,
+    "hours": 16,
+    "margin": 250,
+    "bufferPP": 1,
+    "cutoff": 70,
+    "minArm": 100
+  },
+  "segments": [
+    {
+      "name": "Short-run label shops", "score": 54, "batch": 100, "cost": 500, "hours": 6,
+      "offer": [80,500], "control": [30,500], "design": "randomised",
+      "source": "Fictional field note 04 and trial ledger L",
+      "signal": "Operators put the first label from each changeover beside the previous job to catch artwork mix-ups. Frequent changeovers matter more than total print volume.",
+      "challenge": "Some shops already scan barcodes. Ask for the last mistake a barcode check missed before proposing a demo.",
+      "channel": "Direct email to production supervisors",
+      "copy": "How do you spot an old artwork file after a short-run changeover? Bring two sample labels to a 15-minute camera demo and see which differences it flags.",
+      "owner": "Field applications lead"
+    },
+    {
+      "name": "Contract packers", "score": 82, "batch": 100, "cost": 700, "hours": 10,
+      "offer": [90,500], "control": [55,500], "design": "randomised",
+      "source": "Fictional walk-through 12 and trial ledger P",
+      "signal": "Supervisors double-check packs after switching clients on a shared line. Delays cluster around shift handovers.",
+      "challenge": "A better handover checklist may remove the delay for less. Compare it with the camera during the pilot.",
+      "channel": "Account manager invitation to operations leads",
+      "copy": "Switching clients between shifts? Compare a camera check with your current handover checklist in a short line-side demo. Pick one changeover to test.",
+      "owner": "Commercial lead"
+    },
+    {
+      "name": "Carton makers", "score": 74, "batch": 100, "cost": 650, "hours": 8,
+      "offer": [70,500], "control": [40,500], "design": "randomised",
+      "source": "Fictional shift notes 08 and trial ledger C",
+      "signal": "Teams inspect fold marks by hand after every die change.",
+      "challenge": "Glare from coated board can obscure the mark. Bring both matt and gloss samples.",
+      "channel": "Technical workshop invite",
+      "copy": "Could a camera find a shifted fold mark on your coated board? Bring two samples to a workshop and compare them under different lighting.",
+      "owner": "Demo team"
+    },
+    {
+      "name": "Large print plants", "score": 92, "batch": 100, "cost": 920, "hours": 12,
+      "offer": [60,500], "control": [40,500], "design": "randomised",
+      "source": "Fictional buyer interview 17 and trial ledger B",
+      "signal": "Large plants ask for integration estimates before booking a paid trial.",
+      "challenge": "Existing inspection lines already catch most errors. Check whether a lighter remote assessment would change the cost.",
+      "channel": "Engineering consultation",
+      "copy": "Where do defects still slip past your existing line? Share a sample in a remote review before scheduling any site work.",
+      "owner": "Integration lead"
+    },
+    {
+      "name": "Trade fair contacts", "score": 95, "batch": 100, "cost": 450, "hours": 5,
+      "offer": [138,500], "control": [48,500], "design": "confounded",
+      "source": "Fictional event register E and partner schedule",
+      "signal": "The invited group also received a trade fair discount. The comparison group did not.",
+      "challenge": "The discount could explain the entire gap. Rerun with identical prices and random invitation assignment.",
+      "channel": "Post-event email",
+      "copy": "Bring one recent misprint to a short inspection demo. See what the camera can and cannot detect.",
+      "owner": "Events lead"
+    },
+    {
+      "name": "Independent roasters", "score": 49, "batch": 100, "cost": 380, "hours": 4,
+      "offer": [9,40], "control": [3,40], "design": "randomised",
+      "source": "Fictional interview 21 and trial ledger R",
+      "signal": "Seasonal blends create several similar-looking bags in the same week.",
+      "challenge": "Only one production week has been observed. Include a normal week in the next sample.",
+      "channel": "Small business email",
+      "copy": "Do seasonal bags ever get mixed up? Try your two closest designs side by side in a sample check.",
+      "owner": "Research lead"
+    },
+    {
+      "name": "Refill stations", "score": 38, "batch": 100, "cost": 400, "hours": 5,
+      "offer": null, "control": null, "design": "untested",
+      "source": "Fictional walk-through 23. No invitation trial yet.",
+      "signal": "Staff put two similar bottles on different shelves before attaching refill labels. Both bottles have the same shape. The potential bottleneck is telling two products apart at the point of labelling.",
+      "challenge": "Walk through the last mix-up. Did the shelves already solve it? If the mistake happens before printing, a print inspection camera may see two perfectly printed labels.",
+      "channel": "Opt-in workflow interview",
+      "copy": "Could you show us the last time two similar refills were labelled in one shift? We want to see where the checks happen and which mistakes the current process already catches.",
+      "owner": "Product researcher"
+    }
+  ]
+}

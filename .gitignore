@@ -1,0 +1,12 @@
+.env
+.env.*
+node_modules/
+__pycache__/
+.DS_Store
+private/
+*.csv
+*.xlsx
+*.json
+!examples/inspection.json
+!examples/readout.json
+pilot-brief.md

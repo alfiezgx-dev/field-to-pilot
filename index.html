@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Field to Pilot · Market experiments</title>
+<style>:root{--paper:#f6f7f2;--ink:#162f29;--muted:#566962;--line:#dce2d9;--green:#136449;--acid:#d6f293;--sage:#eaf2e3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wrap{width:min(1160px,92%);margin:auto}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:0;background:none;padding:0}
+button,a{transition:background .15s}
+:focus-visible{outline:3px solid #a67316;outline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.brand,nav,.actions,.actions button,.meta,.head,footer,footer div,.control label,.examples div,.pairhead{display:flex;align-items:center}
+.bar{min-height:73px;gap:42px}
+.brand{gap:10px;letter-spacing:-.8px;font-size:21px;font-weight:720;white-space:nowrap}
+nav{align-self:stretch;gap:25px}
+nav a{display:flex;align-items:center;color:var(--muted);border-bottom:3px solid transparent;padding-top:3px;font-size:14px;white-space:nowrap}
+nav a[aria-current],nav a:hover{color:var(--green);border-color:var(--green)}
+.actions{margin-left:auto;gap:10px}
+.actions button,.solid,.outline{font-size:13px;font-weight:600;gap:7px;border-radius:9px;padding:10px 14px;line-height:1.25}
+.actions svg{fill:none;stroke:currentColor;stroke-width:1.6;width:17px;height:17px}
+.outline{border:1px solid #ccd7ce;background:white}
+.solid{background:#184e3c;color:white;border:1px solid transparent}
+.solid:hover{background:#0f392c}
+.outline:hover,.chip:hover{background:var(--sage)}
+.intro{padding:33px 0 25px}
+.meta{gap:12px;color:#526b61;font-size:13px;flex-wrap:wrap}
+#kind{font-weight:650;font-size:11px;letter-spacing:1.15px;text-transform:uppercase;color:#38624c;background:#e5efda;padding:4px 9px;border-radius:5px}
+h1{font:normal clamp(34px,4.05vw,54px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-1.85px;margin:12px 0 7px}
+#product,.dim{color:var(--muted)}
+#product{font-size:16px;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:22px;align-items:start}
+.maincol,aside:not(.evidence aside){display:grid;gap:18px;min-width:0}
+.card,.hero{border:1px solid var(--line);background:white;border-radius:17px;min-width:0}
+.hero{position:relative;isolation:isolate;background:#123f32;color:#fff;overflow:hidden;padding:26px 30px 23px;border:0}
+.contour{position:absolute;right:-65px;top:-125px;width:400px;transform:rotate(-16deg);z-index:-1;opacity:.23;pointer-events:none}
+.hero .tag{color:#d1e8db}
+.tag,.labels,.overline{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;font-weight:650}
+.hero h2{font-size:clamp(40px,4vw,56px);font-weight:500;letter-spacing:-2px;line-height:1.2;margin:4px 0}
+.hero h2 small{color:var(--acid);font-size:14px;letter-spacing:0;font-weight:500;display:inline-block;margin-left:12px}
+.hero p{font-size:15px;margin:4px 0 16px;color:#eff7f1}
+.compare{max-width:590px;display:grid;grid-template-columns:115px 1fr auto;align-items:center;gap:7px 12px;font-size:13px}
+.track{background:#ffffff1a;border-radius:8px;height:8px;overflow:hidden}
+.track i{height:100%;background:var(--acid);display:block;border-radius:8px}
+.track.old i{background:#83a99e}
+.compare b{text-align:right}
+.totals{display:flex;gap:14px 24px;border-top:1px solid #ffffff35;margin-top:20px;padding-top:14px;font-size:13px;color:#dce9e2;flex-wrap:wrap}
+.totals strong{font-size:15px;color:#fff}
+.head,footer,.control label,.pairhead{justify-content:space-between;gap:10px}
+h2,h3,p{margin:0}
+h2{font-size:19px;letter-spacing:-.5px;line-height:1.27}
+.card .head{padding:21px 23px 17px}
+small,.hint,.control p,.method p,footer,.dim{font-size:13px;color:var(--muted);line-height:1.5}
+.columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.64fr) minmax(0,1.02fr);gap:10px;align-items:center}
+.labels{padding:10px 22px;background:#f7f8f5;border-block:1px solid var(--line);font-size:10px;color:var(--muted)}
+.row{width:100%;font-size:14px;text-align:left;border-bottom:1px solid #e6eae3;padding:14px 22px}
+.row:hover,.seg:hover{background:#f4f8f1}
+.row small,.seg small{display:block;font-size:12px;margin-top:3px}
+.row b,.seg b{font-weight:600}
+.green{color:var(--green)}
+.badge{font-size:12px;font-weight:600;white-space:nowrap;background:#eff1ee;padding:5px 9px;border-radius:7px;color:#52615b;display:inline-block}
+.badge.fund{background:#e2f1dd;color:#1d6043}
+.badge.hold{background:#fbefdb;color:#864c08}
+.decision{display:flex;align-items:center;justify-content:space-between;gap:3px}
+.decision i{font-size:19px;color:#63796e;font-style:normal}
+.hint{padding:15px 22px;font-size:12px}
+.text,footer a{font-weight:600;color:var(--green);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.controls .head{padding-bottom:10px}
+.control{padding:10px 23px}
+.control label,.form label{font-size:13px;font-weight:600}
+.control p{font-size:12px;margin:3px 0}
+input[type=number],select{background:#fcfdfa;border:1px solid #ccd6cb;border-radius:7px;padding:6px 8px;font:inherit}
+input:invalid{border-color:#b44221}
+.control input[type=number]{width:88px;font-size:14px;text-align:right;padding:4px 6px}
+input[type=range]{display:block;width:100%;margin:9px 0 3px;accent-color:var(--green);height:13px;cursor:pointer}
+.examples{margin:12px 20px 20px;background:#f3f6ed;border-radius:10px;padding:13px;font-size:12px}
+.examples div{gap:7px;margin-top:9px;flex-wrap:wrap}
+.chip{font-size:12px;padding:7px;border:1px solid #d4ddce;background:white;border-radius:7px}
+.method{padding:17px 21px}
+.method summary{font-weight:600}
+.method p{margin-top:10px}
+footer.wrap{padding:23px 0 33px;flex-wrap:wrap}
+footer div{gap:18px;flex-wrap:wrap}
+.evidence{grid-template-columns:300px minmax(0,1fr)}
+.seg{display:block;border-top:1px solid var(--line);padding:15px 22px;width:100%;text-align:left}
+.seg:last-child{border-radius:0 0 16px 16px}
+.seg[aria-pressed=true]{background:#eaf4dc;color:#175239}
+.record,.form,.result{padding:28px}
+.record h2,.result h2{font:normal 31px/1.16 Georgia,serif;letter-spacing:-.6px}
+.record h3{margin:20px 0 4px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.stats article{padding:14px;background:#f3f6ef;border-radius:10px}
+.stats b{display:block;font-size:20px;margin:3px 0}
+.stats small{font-size:12px}
+.copy{padding:16px 20px;background:#eff5e9;border-left:3px solid #6d936b;margin:12px 0}
+.pairhead{flex-wrap:wrap}
+.record .dim,.result p{margin-top:10px}
+.reviewgrid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+.form p,.reviewgrid .dim{margin-top:12px}
+.form label{display:block;margin-top:17px}
+.form select,.form input[type=number]{width:100%;display:block;padding:11px 10px;margin-top:5px;min-width:0}
+.form .check{display:flex;align-items:flex-start;gap:10px}
+input[type=checkbox]{accent-color:var(--green);min-width:18px;height:18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}
+.result{background:#123f32;color:#fff}.result small{color:#d1e8db}
+.result h2{margin-top:10px;color:var(--acid)}
+#alert{background:#fcecd6;color:#702903;padding:15px;border-radius:10px;margin-top:16px}
+@media(max-width:1000px){
+ .bar{gap:22px}nav{gap:16px}.layout:not(.evidence){grid-template-columns:minmax(0,1fr) 284px;gap:14px}
+ .labels,.row{padding-inline:15px}.columns{gap:5px}.badge{padding:4px 7px;font-size:11px}
+ .hero{padding:22px}.card .head,.control{padding-inline:17px}.row{font-size:13px}
+ .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+ .bar{flex-wrap:wrap;padding-top:13px;gap:8px 16px}nav{order:3;width:100%;height:42px;gap:27px}
+ .layout,.layout:not(.evidence),.reviewgrid{grid-template-columns:minmax(0,1fr)}
+ .evidence aside{overflow:hidden}
+ #segments{display:flex;overflow-x:auto}
+ .seg{min-width:168px;padding:10px 14px;border-radius:0!important}
+ #inputs{display:grid;grid-template-columns:1fr 1fr}
+ .maincol{display:contents}.hero{grid-row:1}.pool{grid-row:3}
+ .method{display:none}.examples{margin:8px 15px 16px}.examples strong{display:none}.examples div{margin:0}
+ .intro{padding:24px 0 19px}.controls .head{padding-top:16px}
+}
+@media(max-width:570px){
+ .wrap{width:93%}.brand{font-size:18px;gap:6px}.brand svg{width:27px}
+ .actions{gap:6px}.actions button{font-size:12px;padding:8px}.actions svg{display:none}.bar{gap:4px}
+ nav{height:44px;gap:22px}nav a{font-size:13px}
+ h1{font-size:34px;letter-spacing:-1.15px}
+ #product{font-size:14px}.meta{font-size:12px;gap:7px}#kind{font-size:10px}
+ .hero{padding:19px}.hero h2 small{margin:2px 0 2px 5px;font-size:12px}
+ .hero p{font-size:14px}.compare{grid-template-columns:92px 1fr auto;gap:6px;font-size:12px}
+ .totals{gap:5px 14px;font-size:12px}.totals strong{font-size:13px}
+ .labels{display:none}
+ .row{grid-template-columns:1fr auto;grid-template-rows:auto auto;padding:13px 15px;gap:5px}
+ .row>span:first-child{font-size:15px}.row>span:nth-child(2){grid-row:2;color:var(--muted)}
+ .row>span:nth-child(2) small{display:inline}.row>span:nth-child(3){grid-row:2;grid-column:2;text-align:right;font-size:14px}
+ .row>span:nth-child(3)::before{content:"Net  ";font-size:12px;color:var(--muted)}
+ .decision{justify-content:end}.pool .head{border-bottom:1px solid var(--line)}
+ .control{padding:8px 12px}.control label{flex-wrap:wrap;gap:4px}.control input[type=number]{width:100%;text-align:left;font-size:16px}
+ .control p{font-size:11px}.examples{padding:0;background:white}.record,.form,.result{padding:19px}
+ .form input[type=number],.form select{font-size:16px}.record h2{font-size:26px}.pair{gap:0 8px}.head small{font-size:11px}
+}
+@media(max-width:376px){.actions button{font-size:11px;padding:7px 5px}.brand{font-size:16px}.brand svg{width:23px}}
+@media print{.actions,nav,footer.wrap,.controls,.examples{display:none}.layout,.maincol{display:block}.hero,.result{print-color-adjust:exact}.card{margin-top:12px}.row{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="bar wrap">
+  <a class="brand" href="#plan" aria-label="Field to Pilot home">
+  <svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32" fill="none">
+    <rect width="36" height="36" rx="10" fill="#143e32"/>
+    <path d="M8 27V18Q8 8 18 8H28M13 27V19Q13 13 19 13H28M18 27V20Q18 18 21 18H28" stroke="#d8f191" stroke-width="2.4"/>
+    <circle cx="25" cy="25" r="2.7" fill="#d8f191"/>
+  </svg>Field to Pilot</a>
+  <nav aria-label="Workspace"><a href="#plan">Allocation</a><a href="#evidence">Field notes</a><a href="#review">Readout</a></nav>
+  <div class="actions">
+    <input id="upload" accept=".json,application/json" type="file" hidden>
+    <button id="load" class="outline"><svg viewBox="0 0 20 20"><path d="M10 13V3m-4 4 4-4 4 4M3 12v5h14v-5"/></svg>Import JSON</button>
+    <button id="brief" class="solid">Export brief<svg viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <p role="alert" hidden id="alert"></p>
+  <div class="intro">
+    <div class="meta"><span id="kind"></span><span id="outcome"></span></div>
+    <h1 id="title">Which customers should we invite?</h1>
+    <p id="product"></p>
+  </div>
+  <section id="plan">
+    <div class="layout">
+      <div class="maincol">
+        <div class="hero">
+          <div class="contour" aria-hidden="true"></div>
+          <div id="summary" aria-live="polite"></div>
+        </div>
+        <div class="card pool">
+          <div class="head"><h2>Segment decisions</h2><small id="batch-count"></small></div>
+          <div class="table"><div class="columns labels"><span>Segment / score</span><span>Lift / hurdle</span><span>Net</span><span>Decision</span></div>
+          <div id="rows"></div></div>
+          <div class="hint">Choose a row to see its evidence and draft invitation. Lift is the gap in conversion rates. The hurdle includes the buffer.</div>
+        </div>
+      </div>
+      <aside>
+        <div class="card controls">
+          <div class="head"><h2>Test the assumptions</h2><button id="reset" class="text">Reset</button></div>
+          <div id="inputs"></div>
+          <div class="examples"><strong>Try a constraint</strong><div><button class="chip" id="tight">Cut hours in half</button><button class="chip" id="stress">+3 pp buffer</button></div></div>
+        </div>
+        <details class="card method" open>
+          <summary>How the plan works</summary>
+          <p>We compare invitations against a no-invitation group. We subtract a buffer from the observed lift, multiply by batch size and unit contribution, then deduct batch cost.</p>
+          <p>Both plans test every affordable combination. Only the old plan applies the score floor. Neither funds small, confounded or observational samples.</p>
+          <p>The buffer is a sensitivity check. Actual results can differ. Verify the study design and sample size before a real test.</p>
+        </details>
+      </aside>
+    </div>
+  </section>
+  <section hidden id="evidence">
+    <div class="layout evidence">
+      <aside class="card"><div class="head"><h2>Segments</h2></div><div id="segments"></div></aside>
+      <div class="card record" id="record"></div>
+    </div>
+  </section>
+  <section hidden id="review">
+    <div class="reviewgrid">
+      <div class="card form">
+        <h2>Compare a fresh cohort</h2>
+        <p class="dim">Use one segment, one fixed outcome window and all assigned accounts. A new test does not change the historical data.</p>
+        <label>Segment<select id="which"></select></label>
+        <div class="pair">
+          <label>Invited accounts<input type="number" id="nt" min="1" max="1000000"></label>
+          <label>Invited successes<input type="number" id="yt" min="0" max="1000000"></label>
+          <label>Control accounts<input type="number" id="nc" min="1" max="1000000"></label>
+          <label>Control successes<input type="number" id="yc" min="0" max="1000000"></label>
+        </div>
+        <label>Total test cost (£)<input type="number" id="spent" min="1" max="10000000"></label>
+        <label class="check"><input id="clean" type="checkbox">Random assignment, matched conditions, complete outcome window and no overlapping accounts.</label>
+        <div class="head"><button id="example" class="text">Load a fictional readout</button><button id="clear" class="text">Clear</button></div>
+      </div>
+      <div><div class="card result" aria-live="polite" id="verdict"></div>
+      <p class="dim">This is a screening decision for another pilot. Check uncertainty, service capacity and potential harm before expanding. No data is sent or saved.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Local calculation · No tracking · Changes clear on reload</span>
+  <div><button class="text" id="save">Save inputs</button><button class="text" id="restore">Restore demo</button><a href="https://github.com/alfiezgx-dev/field-to-pilot" rel="noreferrer">Source ↗</a></div>
+</footer>
+<noscript>Enable JavaScript or use the Node CLI to run the planner.</noscript>
+<script>// No dependencies. All rates are proportions internally and percentage points in the UI.
+'use strict';
+const Pilot = (() => {
+  const money = n => new Intl.NumberFormat('en-GB', {
+    style: 'currency', currency: 'GBP', minimumFractionDigits: 0, maximumFractionDigits: 2
+  }).format(n);
+  const pp = n => Number((100 * n).toFixed(2)) + ' pp';
+  const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+  const requireThat = (ok,msg) => { if (!ok) throw new Error(msg); };
+  function fields(obj, keys, label) {
+    requireThat(obj && typeof obj === 'object' && !Array.isArray(obj), label+' must be an object.');
+    for (const k of keys) requireThat(own(obj,k),label+' is missing '+k+'.');
+    for (const k of Object.keys(obj)) requireThat(keys.includes(k),label+' has an unexpected field: '+k);
+  }
+  function num(n,low,high,k) {
+    requireThat(Number.isSafeInteger(n) && n>=low && n<=high, k+' must be an integer from '+low+' to '+high+'.');
+  }
+  function words(s,label,max=600) {
+    requireThat(typeof s==='string' && s.trim()===s && s.length>0 && s.length<=max &&
+      !/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(s),
+      label+' needs a single line of 1–'+max+' characters without surrounding spaces.');
+  }
+  function observations(pair,label) {
+    requireThat(Array.isArray(pair) && pair.length===2,label+' needs [successes, assigned].');
+    num(pair[1],1,1000000,label+' assigned');
+    num(pair[0],0,pair[1],label+' successes');
+  }
+  const ranges={budget:[0,10000000],hours:[0,100000],margin:[1,100000],bufferPP:[0,100],cutoff:[0,100],minArm:[1,1000000]};
+  const notes=['source','signal','challenge','channel','copy','owner'];
+  function validate(data) {
+    fields(data,['product','synthetic','outcome','limits','segments'],'Plan');
+    words(data.product,'Product',160); words(data.outcome,'Outcome',140);
+    requireThat(typeof data.synthetic==='boolean','Set synthetic to true or false.');
+    fields(data.limits,Object.keys(ranges),'Limits');
+    for (const [k,range] of Object.entries(ranges)) num(data.limits[k],...range,k);
+    requireThat(Array.isArray(data.segments) && data.segments.length>=1 && data.segments.length<=16,
+      'Provide 1–16 non-overlapping segments.');
+    const names=new Set();
+    data.segments.forEach((s,i)=>{
+      const row='Row '+(i+1);
+      fields(s,['name','score','batch','cost','hours','offer','control','design',...notes],row);
+      words(s.name,row+' name',64);
+      const key=s.name.normalize('NFKC').replace(/\s+/g,' ').toLowerCase();
+      requireThat(!names.has(key),'Duplicate segment: '+s.name);
+      names.add(key);
+      for (const k of notes) words(s[k],s.name+' '+k);
+      num(s.score,0,100,s.name+' score'); num(s.batch,1,100000,s.name+' batch');
+      num(s.cost,1,10000000,s.name+' cost'); num(s.hours,1,100000,s.name+' hours');
+      if (s.design==='untested') {
+        requireThat(s.offer===null && s.control===null,s.name+' needs two null counts for an untested idea.');
+      } else {
+        observations(s.offer,s.name+' offer'); observations(s.control,s.name+' control');
+        requireThat(['randomised','observational','confounded'].includes(s.design),s.name+' has an unknown design.');
+      }
+    });
+    return data;
+  }
+
+  // Round each batch once to pennies. No sensitivity adjustment is a confidence interval.
+  function economics(seg,lim) {
+    const capacity = seg.batch*lim.margin;
+    const threshold = (100*seg.cost + lim.bufferPP*capacity)/(100*capacity);
+    if (seg.design==='untested') return {
+      threshold, lift:null, adjusted:null, cents:null, issues:['Untested']
+    };
+    const den = seg.offer[1]*seg.control[1];
+    const diff = seg.offer[0]*seg.control[1] - seg.control[0]*seg.offer[1];
+    const lift = diff/den;
+    const lift100 = 100*diff-lim.bufferPP*den;
+    const adjusted = lift100/(100*den);
+    const issues=[];
+    if (seg.design==='confounded') issues.push('Confounded');
+    if (seg.design==='observational') issues.push('Observational');
+    if (Math.min(seg.offer[1],seg.control[1])<lim.minArm) issues.push('Small sample');
+    // Keep differences between integer ratios exact at the break-even point.
+    const divisor=BigInt(den);
+    const raw=BigInt(capacity)*BigInt(lift100)-100n*BigInt(seg.cost)*divisor;
+    const rounded=raw<0n ? -((-raw+divisor/2n)/divisor) : (raw+divisor/2n)/divisor;
+    const cents=issues.length ? null : Number(rounded);
+    if (cents!==null && cents<=0) issues.push('Below hurdle');
+    return {lift,adjusted,threshold,cents,issues};
+  }
+
+  // Exact 0/1 allocation. Include the empty plan. Maximise surplus, then minimise cash, then hours.
+  function choose(rows,lim,cutoff) {
+    const list=rows.filter(r=>!r.issues.length && r.seg.score>=cutoff);
+    let best={cost:0,hours:0,cents:0,ids:[]};
+    const chosen=[];
+    function visit(i,cost,hours,cents) {
+      if (i===list.length) {
+        if (cents>best.cents || (cents===best.cents &&
+           (cost<best.cost || (cost===best.cost && hours<best.hours)))) {
+          best={cost,hours,cents,ids:[...chosen]};
+        }
+        return;
+      }
+      const r=list[i],s=r.seg;
+      if (cost+s.cost<=lim.budget && hours+s.hours<=lim.hours) {
+        chosen.push(r.id);
+        visit(i+1,cost+s.cost,hours+s.hours,cents+r.cents);
+        chosen.pop();
+      }
+      visit(i+1,cost,hours,cents);
+    }
+    visit(0,0,0,0);
+    return best;
+  }
+  function plan(input) {
+    const {segments,limits}=validate(input);
+    const rows=segments.map((seg,id)=>({id,seg,...economics(seg,limits)}));
+    const previous=choose(rows,limits,limits.cutoff), current=choose(rows,limits,0);
+    for (const r of rows) {
+      r.selected=current.ids.includes(r.id);
+      r.missed=r.seg.score<limits.cutoff;
+      r.reason=r.issues[0] || (r.selected?'Fund':r.seg.cost>limits.budget?'Over budget':
+        r.seg.hours>limits.hours?'Over hours':'Reserve');
+    }
+    return {previous,current,rows,gain:(current.cents-previous.cents)/100};
+  }
+
+  // Input counts describe a later pilot. Costs reflect that run, not the planned one.
+  function review(run,lim) {
+    fields(run,['offer','control','cost','clean'],'Review');
+    observations(run.offer,'Review offer'); observations(run.control,'Review control');
+    num(run.cost,1,10000000,'Actual cost');
+    requireThat(typeof run.clean==='boolean','Confirm trial quality or leave it unchecked.');
+    const check=economics({...run,batch:run.offer[1],design:run.clean?'randomised':'confounded'},lim);
+    const verdict=check.cents===null?'Investigate':check.cents>0?'Repeat with a holdout':'Pause outreach';
+    return {...check,verdict};
+  }
+  const esc=s=>String(s).replace(/[\\`*_{}[\]()<>#+|!~]/g,'\\$&');
+  function brief(input) {
+    const {current,previous,rows,gain}=plan(input);
+    const l=input.limits;
+    const out=['# Pilot brief', '', input.synthetic?'**Synthetic exercise. No live results.**':'**User-supplied aggregates. Check sources before acting.**',
+      '',esc(input.product),'', 'Primary outcome — '+esc(input.outcome),
+      '', '## Allocation','',
+      'Available: '+money(l.budget)+' and '+l.hours+' field hours. Contribution per outcome: '+money(l.margin)+'.',
+      'Assume lift is '+l.bufferPP+' pp lower than observed. Require at least '+l.minArm+' accounts per arm.',
+      '', 'Old score floor '+l.cutoff+': '+money(previous.cents/100)+' modelled net ('+
+      (previous.ids.map(i=>esc(rows[i].seg.name)).join(', ')||'no batches')+').',
+      'All eligible segments: '+money(current.cents/100)+' modelled net, '+money(gain)+' more than the old rule.',
+      'Planned spend: '+money(current.cost)+' and '+current.hours+' hours.',
+      '', 'One indivisible batch per segment. Net = offers × (observed lift − buffer) × unit contribution − total batch cost.',
+      'Projections depend on the inputs. The buffer tests sensitivity. It provides no statistical bound.',
+      '', '## Review every segment',''];
+    for (const r of rows) {
+      const s=r.seg;
+      if (s.design==='untested') {
+        out.push('### '+esc(s.name)+' · Untested','',
+          'Source — '+esc(s.source),'Observation — '+esc(s.signal),'Challenge — '+esc(s.challenge),'',
+          'Interview the person doing the work and someone who already solved it. Ask each to walk through the last incident.',
+          'If the problem recurs, design a controlled test. The lift must exceed '+pp(r.threshold)+
+          ' at '+money(s.cost)+' for '+s.batch+' invitations. No measured conversion or projected return is available.',
+          'Research owner — '+esc(s.owner)+'. No budget assigned.','');
+        continue;
+      }
+      out.push('### '+esc(s.name)+' · '+r.reason,'',
+        'Score '+s.score+(r.missed?' (below the old floor)':'')+'. Offer '+s.offer.join('/')+', control '+s.control.join('/')+
+        '. Observed gap '+pp(r.lift)+'. Required lift '+pp(r.threshold)+'. Modelled net '+
+        (r.cents===null?'withheld':money(r.cents/100))+'.',
+        'Source — '+esc(s.source)+' ('+s.design+').',
+        'Observation — '+esc(s.signal),'Challenge — '+esc(s.challenge),'');
+      if (r.selected) {
+        out.push('**Next test** · '+esc(s.owner)+' · '+esc(s.channel),'',
+          'Randomly assign '+(s.batch*2)+' fresh, eligible accounts. Invite '+s.batch+' and retain '+s.batch+
+          ' as a concurrent no-invite control. Keep pricing and other campaigns identical. Budget '+money(s.cost)+' and '+s.hours+' hours.',
+          '', '> '+esc(s.copy),'',
+          'Record '+esc(input.outcome)+' for every assigned account. Check a complete window and compare like for like. '+
+          'Apply the agreed sample floor and revisit actual cost before repeating.','');
+        if(s.batch<l.minArm) out.push('Pool pre-planned, comparable rounds before reviewing. This batch alone falls below the sample floor.','');
+      }
+    }
+    if(!current.ids.length)out.push('Do not spend this round. Resolve evidence gaps or revisit costs first.','');
+    out.push('No messages have been sent. Confirm the audience, permissions and claims before any outreach.');
+    return out.join('\n')+'\n';
+  }
+  return {plan,review,brief,validate,money,pp,ranges};
+})();
+if (typeof module!=='undefined') module.exports=Pilot;
+</script>
+<script>'use strict';
+(() => {
+  const seed={"product":"A portable AI camera that spots print defects on packaging lines","synthetic":true,"outcome":"Paid pilot started within 30 days","limits":{"budget":1200,"hours":16,"margin":250,"bufferPP":1,"cutoff":70,"minArm":100},"segments":[{"name":"Short-run label shops","score":54,"batch":100,"cost":500,"hours":6,"offer":[80,500],"control":[30,500],"design":"randomised","source":"Fictional field note 04 and trial ledger L","signal":"Operators put the first label from each changeover beside the previous job to catch artwork mix-ups. Frequent changeovers matter more than total print volume.","challenge":"Some shops already scan barcodes. Ask for the last mistake a barcode check missed before proposing a demo.","channel":"Direct email to production supervisors","copy":"How do you spot an old artwork file after a short-run changeover? Bring two sample labels to a 15-minute camera demo and see which differences it flags.","owner":"Field applications lead"},{"name":"Contract packers","score":82,"batch":100,"cost":700,"hours":10,"offer":[90,500],"control":[55,500],"design":"randomised","source":"Fictional walk-through 12 and trial ledger P","signal":"Supervisors double-check packs after switching clients on a shared line. Delays cluster around shift handovers.","challenge":"A better handover checklist may remove the delay for less. Compare it with the camera during the pilot.","channel":"Account manager invitation to operations leads","copy":"Switching clients between shifts? Compare a camera check with your current handover checklist in a short line-side demo. Pick one changeover to test.","owner":"Commercial lead"},{"name":"Carton makers","score":74,"batch":100,"cost":650,"hours":8,"offer":[70,500],"control":[40,500],"design":"randomised","source":"Fictional shift notes 08 and trial ledger C","signal":"Teams inspect fold marks by hand after every die change.","challenge":"Glare from coated board can obscure the mark. Bring both matt and gloss samples.","channel":"Technical workshop invite","copy":"Could a camera find a shifted fold mark on your coated board? Bring two samples to a workshop and compare them under different lighting.","owner":"Demo team"},{"name":"Large print plants","score":92,"batch":100,"cost":920,"hours":12,"offer":[60,500],"control":[40,500],"design":"randomised","source":"Fictional buyer interview 17 and trial ledger B","signal":"Large plants ask for integration estimates before booking a paid trial.","challenge":"Existing inspection lines already catch most errors. Check whether a lighter remote assessment would change the cost.","channel":"Engineering consultation","copy":"Where do defects still slip past your existing line? Share a sample in a remote review before scheduling any site work.","owner":"Integration lead"},{"name":"Trade fair contacts","score":95,"batch":100,"cost":450,"hours":5,"offer":[138,500],"control":[48,500],"design":"confounded","source":"Fictional event register E and partner schedule","signal":"The invited group also received a trade fair discount. The comparison group did not.","challenge":"The discount could explain the entire gap. Rerun with identical prices and random invitation assignment.","channel":"Post-event email","copy":"Bring one recent misprint to a short inspection demo. See what the camera can and cannot detect.","owner":"Events lead"},{"name":"Independent roasters","score":49,"batch":100,"cost":380,"hours":4,"offer":[9,40],"control":[3,40],"design":"randomised","source":"Fictional interview 21 and trial ledger R","signal":"Seasonal blends create several similar-looking bags in the same week.","challenge":"Only one production week has been observed. Include a normal week in the next sample.","channel":"Small business email","copy":"Do seasonal bags ever get mixed up? Try your two closest designs side by side in a sample check.","owner":"Research lead"},{"name":"Refill stations","score":38,"batch":100,"cost":400,"hours":5,"offer":null,"control":null,"design":"untested","source":"Fictional walk-through 23. No invitation trial yet.","signal":"Staff put two similar bottles on different shelves before attaching refill labels. Both bottles have the same shape. The potential bottleneck is telling two products apart at the point of labelling.","challenge":"Walk through the last mix-up. Did the shelves already solve it? If the mistake happens before printing, a print inspection camera may see two perfectly printed labels.","channel":"Opt-in workflow interview","copy":"Could you show us the last time two similar refills were labelled in one shift? We want to see where the checks happen and which mistakes the current process already catches.","owner":"Product researcher"}]};
+  const $=id=>document.getElementById(id);
+  const {money,pp,plan,brief,review,ranges}=Pilot;
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  // File data is untrusted. Only text may enter templates, and all routes use numeric indices.
+  const esc=v=>String(v).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+  const percent=a=>(a*100).toFixed(1).replace(/\.0$/,'')+'%';
+  const source=r=>r.seg.design==='untested'?'No trial counts':r.seg.offer.join('/')+' invited · '+r.seg.control.join('/')+' control';
+  const badge=r=>'<span class="badge '+(r.selected?'fund':r.cents===null?'hold':'')+'">'+r.reason+'</span>';
+  const net=r=>r.cents===null?'Withheld':money(r.cents/100);
+  let input,initial,selected=0,output;
+  const settings={
+    budget:['Budget (£)',3500,50,'All-in cost limit for this round.'],
+    hours:['Field hours',50,1,'Staff time available this round.'],
+    margin:['Contribution per win (£)',600,10,'After fulfilment, before outreach costs.'],
+    bufferPP:['Lift buffer (pp)',15,1,'Subtract from every measured gap.'],
+    cutoff:['Old score floor',100,1,'Only affects the comparison plan.'],
+    minArm:['Min. accounts per arm',800,25,'Minimum historical group size.']
+  };
+  const labels={plan:'Which customers should we invite?',evidence:'What would change the decision?',review:'Did the invitation make a difference?'};
+  const outline=Array.from({length:23},(_,i)=>{
+    const w=i*7;
+    return '<path d="M '+(208-w)+' 177 C '+(196-w*1.5)+' '+(126-w)+' '+(258+w)+' '+(120-w/2)+' '+(264+w)+' 170 S '+(252+w*1.3)+' '+(226+w)+' 220 '+(224+w)+' S '+(170-w)+' '+(184+w/3)+' '+(208-w)+' 177Z"/>';
+  });
+  document.querySelector('.contour').innerHTML='<svg viewBox="0 0 420 390" fill="none" stroke="#b5e29c" stroke-width="0.9">'+outline.join('')+'</svg>';
+  function error(msg='') {
+    $('alert').hidden=!msg;
+    $('alert').textContent=msg;
+    if(msg) $('alert').scrollIntoView({block:'nearest'});
+  }
+  function controls() {
+    $('inputs').innerHTML=Object.entries(settings).map(([k,[label,cap,step,help]])=>{
+      const v=input.limits[k], [low,high]=ranges[k], max=Math.min(high,Math.max(cap,Math.ceil(v*1.5/step)*step));
+      return '<div class="control"><label>'+label+'<input type="number" min="'+low+'" max="'+high+'" value="'+v+'" id="'+k+'"></label>'+
+        '<input type="range" aria-label="'+label+' slider" id="'+k+'-range" min="'+low+'" max="'+max+'" step="1" value="'+v+'"><p>'+help+'</p></div>';
+    }).join('');
+    for(const k in settings) {
+      const n=$(k),s=$(k+'-range');
+      const assign=v=>{
+        if (v>+s.max) s.max=v;
+        input.limits[k]=v; s.value=v; calculate();
+      };
+      n.oninput=()=>{ if (n.validity.valid && n.value!=='') assign(+n.value); };
+      n.onchange=()=>{n.value=input.limits[k];};
+      n.onblur=n.onchange;
+      s.oninput=()=>{n.value=s.value;assign(+s.value);};
+    }
+  }
+  function calculate() {
+    output=plan(input);
+    const {rows,current,previous,gain}=output,l=input.limits;
+    const max=Math.max(1,current.cents);
+    const misses=current.ids.filter(i=>rows[i].missed);
+    const names=current.ids.map(i=>esc(rows[i].seg.name));
+    const message=names.length?names.join(' + '):'Keep the budget unspent. No eligible batch fits both limits.';
+    function bar(caption,r,old='') {
+      return '<span>'+caption+'</span><div class="track '+old+'"><i style="width:'+(100*r.cents/max)+'%"></i></div><b>'+money(r.cents/100)+'</b>';
+    }
+    $('summary').innerHTML='<div class="tag">Projected net contribution</div><h2>'+money(current.cents/100)+
+      '<small>'+(gain>0?'+'+money(gain)+' vs old rule':'Same net as old rule')+'</small></h2><p>'+message+
+      '</p><div class="compare">'+bar('Score ≥ '+l.cutoff,previous,'old')+bar('All eligible',current)+'</div>'+
+      '<div class="totals"><span><strong>'+money(current.cost)+'</strong> of '+money(l.budget)+'</span><span><strong>'+current.hours+' h</strong> of '+l.hours+' h</span>'+
+      '<span><strong>'+misses.length+'</strong> below old cutoff</span></div>';
+    $('batch-count').textContent=current.ids.length+' of '+rows.length+' funded';
+    $('rows').innerHTML=rows.map(r=>
+      '<button class="columns row" data-id="'+r.id+'"><span><b>'+esc(r.seg.name)+'</b><small>Score '+r.seg.score+' · '+money(r.seg.cost)+' · '+r.seg.hours+' h</small></span>'+
+      '<span>'+(r.lift===null?'Unknown':pp(r.lift))+' <small>/ '+pp(r.threshold)+' required</small></span><span class="'+(r.selected?'green':'')+'"><b>'+net(r)+'</b></span>'+
+      '<span class="decision">'+badge(r)+' <i aria-hidden="true">›</i></span></button>').join('');
+    for(const btn of $('rows').children) btn.onclick=()=>{ selected=+btn.dataset.id; renderNotes();location.hash='evidence';};
+    renderNotes(); renderResult();
+  }
+  function renderNotes() {
+    const r=output.rows[selected],s=r.seg,l=input.limits;
+    $('segments').innerHTML=output.rows.map(t=>'<button class="seg" aria-pressed="'+(selected===t.id)+'"><b>'+esc(t.seg.name)+'</b><small>'+t.reason+' · '+net(t)+'</small></button>').join('');
+    Array.from($('segments').children).forEach((btn,i)=>btn.onclick=()=>{
+      selected=i; renderNotes(); $('segments').children[i].focus({preventScroll:true});$('segments').children[i].scrollIntoView({block:'nearest',inline:'nearest'});
+    });
+    const tile=(label,v)=>'<article><small>'+label+'</small><b>'+v+'</b></article>';
+    const reasons={
+      'Untested':'Start with a walkthrough. Ask an operator and a team that solved the problem to reconstruct the last incident. If the proposed product could not have changed the outcome, stop here.',
+      'Confounded':'The groups faced different conditions. Isolate the promotion and rerun before allocating money.',
+      'Observational':'Selection bias may explain the gap. Test invitations through random assignment first.',
+      'Small sample':'At least one arm has fewer than '+l.minArm+' accounts. Gather comparable observations first.',
+      'Below hurdle':'Estimated net does not clear zero after the buffer. Revisit cost or test a stronger offer.',
+      'Over budget':'Batch cost exceeds the cash available. Re-scope and re-estimate before proceeding.',
+      'Over hours':'The team cannot deliver this batch in the available time.',
+      'Reserve':'Another combination gives at least as much net value within the constraints.',
+      'Fund':r.missed?'The old rule excluded this group. Its economics justify a fresh test.':'This group fits the highest-value portfolio.'
+    };
+    const cost='For '+s.batch+' invitations, budget '+money(s.cost)+' and '+s.hours+' field hours. ';
+    const calc=r.lift===null?'The hurdle comes from cost and margin. No lift or return has been assumed.':
+      r.cents===null?'The observed gap is descriptive. No net value is assigned.':
+      'Projected net = '+s.batch+' × ('+percent(r.lift)+' − '+l.bufferPP+' pp) × '+money(l.margin)+' − '+money(s.cost)+' = '+net(r)+'.';
+    const tiles=r.lift===null?
+      tile('Future invites',s.batch)+tile('Proposed cost',money(s.cost))+tile('Observed lift','Unknown'):
+      tile('With invitation',percent(s.offer[0]/s.offer[1]))+tile('Control',percent(s.control[0]/s.control[1]))+tile('Observed lift',pp(r.lift));
+    $('record').innerHTML='<div class="pairhead"><h2>'+esc(s.name)+'</h2>'+badge(r)+'</div><p class="dim">Score '+s.score+' · '+s.design+' · '+source(r)+'</p>'+
+      '<div class="stats">'+tiles+tile('Required',pp(r.threshold))+'</div>'+
+      '<p>'+reasons[r.reason]+'</p><p class="dim">'+cost+calc+' Rates shown are rounded.</p>'+
+      '<h3>Field observation</h3><p>'+esc(s.signal)+'</p><p class="dim">'+esc(s.source)+'</p>'+
+      '<h3>Challenge the assumption</h3><p>'+esc(s.challenge)+'</p>'+
+      '<h3>'+(r.selected?'Next test':'Draft only · no allocation')+'</h3><p>'+esc(s.owner)+' · '+esc(s.channel)+'</p>'+
+      '<div class="copy">'+esc(s.copy)+'</div><p>'+(r.selected?'':'If cleared for a new trial, plan as follows. ')+'Randomly split '+(s.batch*2)+' new, eligible accounts. Invite '+s.batch+
+      ' and leave '+s.batch+' in a no-invitation control group. Keep price and other campaigns identical. Count every assigned account.</p>'+
+      '<p class="dim">Outcome · '+esc(input.outcome)+'.'+(s.batch<l.minArm?' One batch falls below the sample floor. Pre-plan additional rounds.':'')+
+      ' Confirm permissions and check claims before any outreach.</p><br><button class="solid" id="measure">Review a new test →</button>';
+    $('measure').onclick=()=>{
+      if (+$('which').value!==selected){ $('which').value=selected; clearReview(); }
+      location.hash='review';
+    };
+  }
+  const ids=['nt','yt','nc','yc','spent'];
+  let illustrative=false;
+  function clearReview(){
+    ids.forEach(id=>$(id).value='');$('clean').checked=false;illustrative=false;renderResult();
+  }
+  function renderResult(){
+    const l=input.limits,seg=input.segments[+$('which').value];
+    const tag=illustrative||input.synthetic?'Fictional readout':'Pilot readout';
+    const explain='Using '+money(l.margin)+' per win, a '+l.bufferPP+' pp buffer and a minimum of '+l.minArm+' accounts per arm.';
+    const label='<small>'+tag+' · '+esc(seg.name)+'</small>';
+    if(ids.some(id=>$(id).value==='')) {
+      $('verdict').innerHTML=label+'<h2>Waiting for results</h2><p>Enter counts for both groups and total cost, or load a fictional example.</p><p>'+explain+'</p>';return;
+    }
+    try {
+      const [nt,yt,nc,yc,cost]=ids.map(k=>$(k).valueAsNumber);
+      const r=review({offer:[yt,nt],control:[yc,nc],clean:$('clean').checked,cost},l);
+      const note=r.cents===null?'Net withheld. '+r.issues.join(' · ')+'. Check comparability, the observation window and sample size.':
+        'Net after the buffer and actual cost: '+net(r)+'.';
+      $('verdict').innerHTML=label+'<h2>'+r.verdict+'</h2><p>Observed gap '+pp(r.lift)+' · Required lift '+pp(r.threshold)+'</p><p>'+note+'</p><p>'+explain+'</p>';
+    } catch(e) { $('verdict').textContent=e.message; }
+  }
+  $('which').onchange=clearReview;
+  for(const k of [...ids,'clean']) $(k).oninput=renderResult;
+  $('clear').onclick=clearReview;
+  $('example').onclick=()=>{
+    const s=input.segments[+$('which').value];
+    [100,14,100,9,s.cost].forEach((v,i)=>$(ids[i]).value=v);
+    $('clean').checked=true;illustrative=true;renderResult();
+  };
+  function route() {
+    const current=Object.keys(labels).find(k=>location.hash==='#'+k)||'plan';
+    for(const [k,t] of Object.entries(labels)) {
+      $(k).hidden=current!==k;
+      const link=document.querySelector('nav a[href="#'+k+'"]');
+      if(current===k){ $('title').textContent=t;link.setAttribute('aria-current','page'); }
+      else link.removeAttribute('aria-current');
+    }
+    if(current==='evidence') $('segments').children[selected].scrollIntoView({block:'nearest',inline:'nearest'});
+    window.scrollTo(0,0);
+  }
+  function restart(data) {
+    Pilot.validate(data);
+    initial=clone(data);input=clone(data);selected=0;
+    $('kind').textContent=data.synthetic?'Fictional data':'Imported data';
+    $('outcome').textContent='Outcome · '+data.outcome;
+    $('product').textContent=data.product;
+    $('which').innerHTML=input.segments.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('');
+    error();clearReview();controls();calculate();route();
+  }
+  function download(name,txt,type) {
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([txt],{type}));
+    link.download=name; link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+  }
+  $('load').onclick=()=>$('upload').click();
+  $('upload').onchange=async e=>{
+    const f=e.target.files[0]; if(!f)return;
+    try{
+      if (f.size>200000)throw Error('Use a JSON file under 200 KB.');
+      const next=JSON.parse(await f.text());
+      restart(next); location.hash='plan';
+    }catch(ex){error('Import rejected. '+ex.message);}
+    finally{e.target.value='';}
+  };
+  $('brief').onclick=()=>download('pilot-brief.md',brief(input),'text/markdown');
+  $('save').onclick=()=>download('pilot-inputs.json',JSON.stringify(input,null,2),'application/json');
+  $('restore').onclick=()=>{restart(seed);location.hash='plan';};
+  $('reset').onclick=()=>{input.limits=clone(initial.limits);controls();calculate();};
+  $('tight').onclick=()=>{input.limits.hours=Math.floor(input.limits.hours/2);controls();calculate();};
+  $('stress').onclick=()=>{input.limits.bufferPP=Math.min(100,input.limits.bufferPP+3);controls();calculate();};
+  window.onhashchange=route;
+  restart(seed);
+})();
+</script>
+</body></html>

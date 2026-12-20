@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Field to Pilot · Market experiments</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="bar wrap">
+  <a class="brand" href="#plan" aria-label="Field to Pilot home">
+  <svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32" fill="none">
+    <rect width="36" height="36" rx="10" fill="#143e32"/>
+    <path d="M8 27V18Q8 8 18 8H28M13 27V19Q13 13 19 13H28M18 27V20Q18 18 21 18H28" stroke="#d8f191" stroke-width="2.4"/>
+    <circle cx="25" cy="25" r="2.7" fill="#d8f191"/>
+  </svg>Field to Pilot</a>
+  <nav aria-label="Workspace"><a href="#plan">Allocation</a><a href="#evidence">Field notes</a><a href="#review">Readout</a></nav>
+  <div class="actions">
+    <input id="upload" accept=".json,application/json" type="file" hidden>
+    <button id="load" class="outline"><svg viewBox="0 0 20 20"><path d="M10 13V3m-4 4 4-4 4 4M3 12v5h14v-5"/></svg>Import JSON</button>
+    <button id="brief" class="solid">Export brief<svg viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <p role="alert" hidden id="alert"></p>
+  <div class="intro">
+    <div class="meta"><span id="kind"></span><span id="outcome"></span></div>
+    <h1 id="title">Which customers should we invite?</h1>
+    <p id="product"></p>
+  </div>
+  <section id="plan">
+    <div class="layout">
+      <div class="maincol">
+        <div class="hero">
+          <div class="contour" aria-hidden="true"></div>
+          <div id="summary" aria-live="polite"></div>
+        </div>
+        <div class="card pool">
+          <div class="head"><h2>Segment decisions</h2><small id="batch-count"></small></div>
+          <div class="table"><div class="columns labels"><span>Segment / score</span><span>Lift / hurdle</span><span>Net</span><span>Decision</span></div>
+          <div id="rows"></div></div>
+          <div class="hint">Choose a row to see its evidence and draft invitation. Lift is the gap in conversion rates. The hurdle includes the buffer.</div>
+        </div>
+      </div>
+      <aside>
+        <div class="card controls">
+          <div class="head"><h2>Test the assumptions</h2><button id="reset" class="text">Reset</button></div>
+          <div id="inputs"></div>
+          <div class="examples"><strong>Try a constraint</strong><div><button class="chip" id="tight">Cut hours in half</button><button class="chip" id="stress">+3 pp buffer</button></div></div>
+        </div>
+        <details class="card method" open>
+          <summary>How the plan works</summary>
+          <p>We compare invitations against a no-invitation group. We subtract a buffer from the observed lift, multiply by batch size and unit contribution, then deduct batch cost.</p>
+          <p>Both plans test every affordable combination. Only the old plan applies the score floor. Neither funds small, confounded or observational samples.</p>
+          <p>The buffer is a sensitivity check. Actual results can differ. Verify the study design and sample size before a real test.</p>
+        </details>
+      </aside>
+    </div>
+  </section>
+  <section hidden id="evidence">
+    <div class="layout evidence">
+      <aside class="card"><div class="head"><h2>Segments</h2></div><div id="segments"></div></aside>
+      <div class="card record" id="record"></div>
+    </div>
+  </section>
+  <section hidden id="review">
+    <div class="reviewgrid">
+      <div class="card form">
+        <h2>Compare a fresh cohort</h2>
+        <p class="dim">Use one segment, one fixed outcome window and all assigned accounts. A new test does not change the historical data.</p>
+        <label>Segment<select id="which"></select></label>
+        <div class="pair">
+          <label>Invited accounts<input type="number" id="nt" min="1" max="1000000"></label>
+          <label>Invited successes<input type="number" id="yt" min="0" max="1000000"></label>
+          <label>Control accounts<input type="number" id="nc" min="1" max="1000000"></label>
+          <label>Control successes<input type="number" id="yc" min="0" max="1000000"></label>
+        </div>
+        <label>Total test cost (£)<input type="number" id="spent" min="1" max="10000000"></label>
+        <label class="check"><input id="clean" type="checkbox">Random assignment, matched conditions, complete outcome window and no overlapping accounts.</label>
+        <div class="head"><button id="example" class="text">Load a fictional readout</button><button id="clear" class="text">Clear</button></div>
+      </div>
+      <div><div class="card result" aria-live="polite" id="verdict"></div>
+      <p class="dim">This is a screening decision for another pilot. Check uncertainty, service capacity and potential harm before expanding. No data is sent or saved.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Local calculation · No tracking · Changes clear on reload</span>
+  <div><button class="text" id="save">Save inputs</button><button class="text" id="restore">Restore demo</button><a href="https://github.com/alfiezgx-dev/field-to-pilot" rel="noreferrer">Source ↗</a></div>
+</footer>
+<noscript>Enable JavaScript or use the Node CLI to run the planner.</noscript>
+<script>/* MODEL */</script>
+<script>/* APP */</script>
+</body></html>
